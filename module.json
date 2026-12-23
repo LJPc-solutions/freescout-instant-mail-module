@@ -25,6 +25,6 @@
         "start.php"
     ],
     "requires": [],
-    "latestVersionUrl": "https://github.com/LJPc-solutions/freescout-instant-mail-module/releases/latest/download/version.txt",
-    "latestVersionZipUrl": "https://github.com/LJPc-solutions/freescout-instant-mail-module/releases/latest/download/latest.zip"
+    "latestVersionUrl": "https://resources.ljpc.network/freescout-modules/instant-mail/version.txt",
+    "latestVersionZipUrl": "https://resources.ljpc.network/freescout-modules/instant-mail/latest.zip"
 }

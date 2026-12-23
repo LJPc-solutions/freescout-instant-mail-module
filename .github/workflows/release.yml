@@ -37,11 +37,24 @@ jobs:
                   zip -qr latest.zip LJPcInstantMailModule
                   cp latest.zip "$(cat ../version.txt).zip"
                   cp ../version.txt .
+                  rm -r LJPcInstantMailModule
 
             - uses: actions/upload-artifact@v4
               with:
                   name: module
                   path: dist/*.zip
+
+            # FreeScout looks for updates on resources.ljpc.network, the same as for our other modules
+            # (latestVersionUrl and latestVersionZipUrl in module.json). Without a tag this only checks the login.
+            - name: Upload the update
+              uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+              with:
+                  server: ${{ secrets.FTP_SERVER }}
+                  username: ${{ secrets.FTP_USERNAME }}
+                  password: ${{ secrets.FTP_PASSWORD }}
+                  local-dir: ./dist/
+                  server-dir: './'
+                  dry-run: ${{ github.ref_type != 'tag' }}
 
             - name: Create the release
               if: github.ref_type == 'tag'
