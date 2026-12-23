@@ -1,0 +1,53 @@
+name: Test and release
+
+on:
+    push:
+        branches: [master]
+        tags: ['*']
+
+permissions:
+    contents: write
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Check version numbers
+              run: |
+                  # FreeScout compares version.txt of the latest release with module.json of the installed module.
+                  module_version="$(jq -r .version module.json)"
+                  file_version="$(tr -d '[:space:]' < version.txt)"
+                  [ "$module_version" = "$file_version" ]
+                  [ "$GITHUB_REF_TYPE" != tag ] || [ "$GITHUB_REF_NAME" = "$module_version" ]
+
+            - name: Build the program
+              run: program/build.sh
+
+            - name: Test the program
+              working-directory: program
+              run: INSTANT_MAIL_PROGRAM="$PWD/../bin/instant-mail-x86_64" cargo test --locked
+
+            - name: Archive the module
+              run: |
+                  mkdir -p dist/LJPcInstantMailModule
+                  cp -r bin Console Providers Public Resources Services CHANGELOG.md LICENSE THIRD-PARTY.md composer.json module.json start.php dist/LJPcInstantMailModule/
+                  cd dist
+                  zip -qr latest.zip LJPcInstantMailModule
+                  cp latest.zip "$(cat ../version.txt).zip"
+                  cp ../version.txt .
+
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: module
+                  path: dist/*.zip
+
+            - name: Create the release
+              if: github.ref_type == 'tag'
+              uses: softprops/action-gh-release@v2
+              with:
+                  files: |
+                      dist/${{ github.ref_name }}.zip
+                      dist/latest.zip
+                      dist/version.txt

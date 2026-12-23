@@ -1,0 +1,30 @@
+{
+    "name": "LJPc instant mail module",
+    "alias": "ljpcinstantmailmodule",
+    "description": "Keeps the mailboxes open with IMAP IDLE and fetches new mail within seconds instead of once a minute. Works as soon as it is active. FreeScout takes over by itself when something is wrong.",
+    "version": "1.2.0",
+    "detailsUrl": "https://github.com/LJPc-solutions/freescout-instant-mail-module",
+    "author": "LJPc solutions",
+    "authorUrl": "https://ljpc.solutions",
+    "requiredAppVersion": "1.8.230",
+    "license": "AGPL-3.0",
+    "keywords": [
+        "ljpc",
+        "imap",
+        "idle",
+        "fetch"
+    ],
+    "img": "/modules/ljpcinstantmailmodule/images/module.svg",
+    "active": 0,
+    "order": 0,
+    "providers": [
+        "Modules\\LJPcInstantMailModule\\Providers\\LJPcInstantMailModuleServiceProvider"
+    ],
+    "aliases": {},
+    "files": [
+        "start.php"
+    ],
+    "requires": [],
+    "latestVersionUrl": "https://github.com/LJPc-solutions/freescout-instant-mail-module/releases/latest/download/version.txt",
+    "latestVersionZipUrl": "https://github.com/LJPc-solutions/freescout-instant-mail-module/releases/latest/download/latest.zip"
+}

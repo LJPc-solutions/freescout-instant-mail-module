@@ -1,0 +1,10 @@
+[package]
+name = "testkit"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-imap.workspace = true
+futures.workspace = true
+tokio.workspace = true

@@ -1,0 +1,23 @@
+{
+    "Instant Mail": "Directe mail",
+    "Last instant fetch": "Laatst direct opgehaald",
+    "Fetching is not set up": "Ophalen is niet ingesteld",
+    "Only possible with IMAP": "Kan alleen met IMAP",
+    "Not possible yet with a Microsoft or Google sign-in": "Kan nog niet met inloggen via Microsoft of Google",
+    "Not possible yet with StartTLS": "Kan nog niet met StartTLS",
+    "Starting, this takes up to a minute": "Start op, dit duurt hooguit een minuut",
+    "Password refused": "Wachtwoord geweigerd",
+    "Connection lost, trying again": "Verbinding weg, probeert het opnieuw",
+    "Connecting": "Verbinding maken",
+    "Connected, looks every 30 seconds": "Verbonden, kijkt elke 30 seconden",
+    "Connected": "Verbonden",
+    "Connected, but the last fetch failed": "Verbonden, maar het laatste ophalen mislukte",
+    "Unknown": "Onbekend",
+    "Instant": "Direct",
+    "Regular fetching": "Gewoon ophalen",
+    "New mail comes in within seconds. As an extra check FreeScout fetches all mailboxes every :minutes minutes.": "Nieuwe mail komt binnen enkele seconden binnen. Als extra controle haalt FreeScout elke :minutes minuten alle mailboxen op.",
+    "FreeScout now also fetches the mail itself, as without this module. This stops by itself when all mailboxes are connected.": "FreeScout haalt de mail nu ook zelf op, zoals zonder deze module. Dat stopt vanzelf als alle mailboxen verbonden zijn.",
+    "The program that watches the mailboxes cannot be started. The module tries again every minute.": "Het programma dat de mailboxen in de gaten houdt kan niet starten. De module probeert het elke minuut opnieuw.",
+    "The program that watches the mailboxes does not run.": "Het programma dat de mailboxen in de gaten houdt draait niet.",
+    "A fetch takes too long.": "Een ophaalronde duurt te lang."
+}

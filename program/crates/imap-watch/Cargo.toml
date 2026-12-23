@@ -1,0 +1,19 @@
+[package]
+name = "imap-watch"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+async-imap.workspace = true
+async-trait.workspace = true
+rand.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+tokio-util.workspace = true
+webpki-roots.workspace = true
+
+[dev-dependencies]
+futures.workspace = true
+testkit.workspace = true

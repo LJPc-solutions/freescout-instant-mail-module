@@ -1,0 +1,5 @@
+# PHP on Alpine with BusyBox tools, as in the common Docker images of FreeScout.
+ARG PHP=8.1
+FROM php:${PHP}-cli-alpine
+COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
+RUN install-php-extensions pdo_mysql pdo_pgsql gd intl zip imap pcntl
